@@ -1,53 +1,85 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>عاداتي</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f6fb;--card:#fff;--text:#1d2440;--btn:#3b5bdb}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
-main{max-width:520px;margin:auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 24px)}
-header,.row,.head{display:flex;align-items:center;gap:8px}header{justify-content:space-between}h1{font-size:1.3rem;margin:0}
-#quote{font-size:1.8rem;font-weight:800;text-align:center;margin:36px 0;text-wrap:balance}
-button,input,select{font:inherit;color:inherit;border:1px solid #8885;border-radius:10px;background:var(--card);padding:8px 12px}
-.primary{background:var(--btn);color:#fff;border:0}
-.habit{background:var(--card);border-radius:16px;padding:12px;margin-bottom:12px;border-inline-start:6px solid var(--c)}
-.head b{flex:1}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
-.day{padding:4px 0;font-size:.75rem;text-align:center}.day.on{background:var(--c);color:#fff;border-color:var(--c)}
-dialog{background:var(--bg);color:var(--text);border:0;border-radius:18px;width:min(92vw,420px)}
+:root{--bg:#fff6fa;--card:#ffffff;--text:#3a2150;--btn:#e0447c}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:17px/1.5 'Baloo Bhaijaan 2',system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 96px)}
+header,.row,.head{display:flex;align-items:center;gap:8px}header{justify-content:space-between}h1{font-size:1.8rem;font-weight:800;margin:0}
+.hero{background:linear-gradient(140deg,var(--btn),color-mix(in srgb,var(--btn) 45%,#ff9f43));color:#fff;border-radius:32px 32px 32px 8px;padding:28px 22px;margin:16px 0 22px;text-align:center}
+#quote{font-size:1.75rem;font-weight:800;line-height:1.45;margin:0 0 18px;text-wrap:balance;text-shadow:0 1px 3px #0004}
+.bar{height:12px;background:#ffffff55;border-radius:9px;overflow:hidden}#fill{height:100%;width:0;background:#fff;transition:width .4s}
+#count{display:block;margin-top:8px;font-weight:600}
+button,input,select{font:inherit;color:inherit;border:0;border-radius:14px;background:var(--card);padding:8px 14px}
+header button,dialog button,dialog input{border:1px solid color-mix(in srgb,var(--text) 18%,transparent)}
+.primary,dialog .primary{background:var(--btn);color:#fff;border:0;font-weight:600}
+#add{position:fixed;bottom:0;left:50%;transform:translate(-50%,calc(-16px - env(safe-area-inset-bottom)));width:min(488px,calc(100% - 32px));padding:14px;border-radius:99px;font-size:1.15rem;box-shadow:0 8px 20px #0003}
+.habit{background:color-mix(in srgb,var(--c) 13%,var(--card));border-radius:24px;padding:14px;margin-bottom:14px}
+.head b{flex:1;font-size:1.15rem}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.day{padding:6px 0;font-size:.8rem;text-align:center;border-radius:99px}.day.on{background:var(--c);color:#fff;font-weight:800}
+.day:last-child{outline:2px solid var(--c);outline-offset:1px}
+dialog{background:var(--bg);color:var(--text);border:0;border-radius:24px;width:min(92vw,420px)}
 dialog input:not([type=color]),textarea{width:100%;margin-bottom:8px}.row{flex-wrap:wrap;margin:8px 0}
-textarea{font:inherit;border-radius:10px;padding:8px;background:var(--card);color:var(--text)}
+textarea{font:inherit;border-radius:14px;padding:8px;background:var(--card);color:var(--text)}
+
+:root{--blue:#bfe3ff}
+body{background:radial-gradient(#ffffffb0 3px,transparent 4px) 0 0/34px 34px,linear-gradient(var(--bg),color-mix(in srgb,var(--blue) 45%,var(--bg))) fixed}
+h1::after,.habit::before{content:'🎀'}
+.hero{position:relative;background:var(--blue);color:var(--text);border:3px solid var(--text);border-radius:40px;margin-top:48px;padding-top:34px;box-shadow:0 7px 0 var(--btn)}
+.hero::before{content:'';position:absolute;top:-24px;left:50%;translate:-50%;width:90px;height:46px;border-radius:99px;background:#fff;box-shadow:-55px 14px 0 -6px #fff,55px 14px 0 -6px #fff}
+.hero::after{content:'🎀';position:absolute;top:-34px;left:50%;translate:-50%;font-size:2.6rem}
+#quote{text-shadow:0 2px 0 #fff;color:#4a2d5c}.bar{height:18px;background:#fff;border:2px solid var(--text)}#fill{background:var(--btn)}
+#count{color:#4a2d5c}
+#points{display:block;text-align:center;font-weight:800;background:var(--card);border:3px dashed var(--btn);border-radius:99px;padding:8px;margin-bottom:28px}
+.habit{position:relative;border:3px solid var(--c);box-shadow:0 6px 0 var(--c);margin-bottom:28px;padding-top:18px}
+.habit::before{position:absolute;top:-20px;right:18px;font-size:1.7rem}
+.goal{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:18px;padding:6px 12px;margin-top:10px;font-weight:600;font-size:.9rem}
+.goal span:first-child{font-size:1.35rem;letter-spacing:3px}
+#add,.primary,dialog .primary{color:#4a2d5c;border:3px solid #4a2d5c}
+.sw{width:36px;height:36px;padding:0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #0002}
+input[type=color]{width:52px;height:40px;padding:3px}
 </style></head><body><main>
 <header><h1>عاداتي</h1><div><button id="view">عرض الشهر</button> <button id="set" aria-label="الإعدادات">⚙️</button></div></header>
-<p id="quote"></p><div id="list"></div>
+<section class="hero"><p id="quote"></p><div class="bar"><div id="fill"></div></div><span id="count"></span></section><span id="points"></span><div id="list"></div>
 <button class="primary" id="add" style="width:100%">أضيفي عادة</button></main>
 
 <dialog id="hd"><form method="dialog">
 <input id="name" placeholder="اسم العادة"><input id="emoji" placeholder="إيموجي" maxlength="4">
-<div class="row">اللون <input type="color" id="color"></div>
+<div class="row" id="sws"></div><div class="row">أو أي لون تاني <input type="color" id="color"></div>
 <div class="row"><button class="primary" value="save">احفظي</button><button value="no">إلغاء</button><button value="del" id="del">امسحي</button></div></form></dialog>
 
 <dialog id="sd"><h3>السمة</h3><div class="row" id="themes"></div>
 <div class="row">الخلفية <input type="color" data-k="bg"> البطاقات <input type="color" data-k="card"></div>
-<div class="row">الأزرار <input type="color" data-k="btn"> النص <input type="color" data-k="text"></div>
+<div class="row">الأزرار <input type="color" data-k="btn"> النص <input type="color" data-k="text"> اللون التاني <input type="color" data-k="blue"></div>
 <h3>جملك الخاصة</h3><textarea id="mine" rows="3" placeholder="جملة في كل سطر"></textarea>
 <div class="row"><button id="exp">تصدير نسخة</button><label>استيراد <input type="file" id="imp" accept=".json"></label></div>
 <button class="primary" id="close">تم</button></dialog>
 
 <script>
 const $=id=>document.getElementById(id);
-const themes={'فاتح':['#f3f6fb','#ffffff','#1d2440','#3b5bdb'],'غامق':['#151a2d','#222941','#eef0fa','#6c83f0'],'وردي':['#fff0f5','#ffffff','#4a1830','#c2366b'],'أخضر هادي':['#eef5ef','#ffffff','#1e3a2b','#357a52'],'بنفسجي':['#f3effc','#ffffff','#2d1b55','#6f42c1']};
+const themes={'بيبي':['#ffe4ef','#ffffff','#4a2d5c','#ff9ec4','#bfe3ff'],'سماوي':['#e3f3ff','#ffffff','#2c3e66','#8ecbff','#ffd1e3'],'لافندر':['#f1eaff','#ffffff','#40306b','#c3a6ff','#ffd6ea'],'نعناع':['#e4f8ef','#ffffff','#21493a','#86dbb8','#fff0b8'],'خوخي':['#fff0e6','#ffffff','#5a3326','#ffb38a','#ffdbe6'],'ليلي':['#2a2447','#393260','#fff0f8','#ff9ec4','#bfe3ff']};
+const palette=['#ff8fbc','#ffb3d1','#7cc4ff','#a9d8ff','#c3a6ff','#86dbb8','#ffd166','#ffab91','#f77f9d','#5fd0d6','#b5d86b','#9fa8ff'];
 const base=['خطوة صغيرة النهارده أحسن من ولا حاجة','إنتي قدها','الاستمرار أهم من الكمال','كل يوم فرصة جديدة','فخورين بيكي إنك لسه بتحاولي','ابدأي بأسهل حاجة','اللي بتكرريه بيبقى جزء منك'];
-let S={habits:[],colors:themes['فاتح'],quotes:''},month=false,cur=null;
-try{Object.assign(S,JSON.parse(localStorage.getItem('habits'))||{})}catch(e){}
+let S={habits:[],colors:themes['بيبي'],v:3,quotes:''},month=false,cur=null;
+try{Object.assign(S,JSON.parse(localStorage.getItem('habits'))||{});const o=JSON.parse(localStorage.getItem('habits'));if(o&&o.v!==3){S.colors=themes['بيبي'];S.v=3}}catch(e){}
 const save=()=>{try{localStorage.setItem('habits',JSON.stringify(S))}catch(e){}};
 const day=n=>{const d=new Date();d.setDate(d.getDate()-n);return d};
 const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 function streak(h){let i=h.done[key(day(0))]?0:1,n=0;while(h.done[key(day(i))]){n++;i++}return n}
+function points(h){let p=0,run=0,prev=null;
+ Object.keys(h.done).map(k=>{const[y,m,d]=k.split('-');return Date.UTC(y,m-1,d)/864e5}).sort((a,b)=>a-b).forEach(t=>{run=t===prev+1?run+1:1;prev=t;if(run%5===0)p+=10});return p}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function render(){
- const k=['bg','card','text','btn'];k.forEach((x,i)=>document.documentElement.style.setProperty('--'+x,S.colors[i]));
+ const k=['bg','card','text','btn','blue'];k.forEach((x,i)=>document.documentElement.style.setProperty('--'+x,S.colors[i]));
  document.querySelectorAll('[data-k]').forEach(i=>i.value=S.colors[k.indexOf(i.dataset.k)]);
  const q=base.concat(S.quotes.split('\n').filter(x=>x.trim()));
  $('quote').textContent=q[Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%q.length];
+ const done=S.habits.filter(h=>h.done[key(day(0))]).length,n=S.habits.length;
+ $('fill').style.width=(n?done/n*100:0)+'%';
+ $('count').textContent=!n?'يلا نبدأ 🌱':done===n?'برافو! خلصتي كل عادات النهارده 🎉':'خلصتي '+done+' من '+n+' النهارده';
+ const total=S.habits.reduce((a,h)=>a+points(h),0);
+ $('points').textContent='⭐ نقاطك: '+total+'  •  '+['مبتدئة 🌱','شطورة 🌸','نجمة 🌟','أميرة العادات 👑'][Math.min(3,Math.floor(total/50))];
  $('view').textContent=month?'عرض الأسبوع':'عرض الشهر';
  $('list').replaceChildren(...S.habits.map(h=>{
   const c=el('div','habit');c.style.setProperty('--c',h.color);
@@ -58,19 +90,22 @@ function render(){
    const b=el('button','day'+(h.done[id]?' on':''),month?d.getDate():d.toLocaleDateString('ar-EG',{weekday:'narrow'})+' '+d.getDate());
    b.setAttribute('aria-pressed',!!h.done[id]);
    b.onclick=()=>{h.done[id]?delete h.done[id]:h.done[id]=1;save();render()};g.append(b)}
-  c.append(head,g);return c}));
+  const r=streak(h),f=r%5||(r&&h.done[key(day(0))]?5:0),goal=el('div','goal');
+  goal.append(el('span','','💖'.repeat(f)+'🤍'.repeat(5-f)),el('span','',f===5?'كسبتي 10 نقاط 🎁':'باقي '+(5-f)+' على الهدية'),el('span','','⭐ '+points(h)));
+  c.append(head,goal,g);return c}));
  if(!S.habits.length)$('list').append(el('p','','لسه مفيش عادات. ضيفي أول واحدة.'));
 }
-function open(h){cur=h;$('name').value=h?h.name:'';$('emoji').value=h?h.emoji:'✨';$('color').value=h?h.color:S.colors[3];$('del').hidden=!h;$('hd').returnValue='';$('hd').showModal()}
+function open(h){cur=h;$('name').value=h?h.name:'';$('emoji').value=h?h.emoji:'✨';$('color').value=h?h.color:palette[0];$('del').hidden=!h;$('hd').returnValue='';$('hd').showModal()}
 $('hd').onclose=()=>{const a=$('hd').returnValue,name=$('name').value.trim();
  if(a==='save'&&name){const v={name,emoji:$('emoji').value,color:$('color').value};cur?Object.assign(cur,v):S.habits.push({...v,done:{}})}
  if(a==='del')S.habits=S.habits.filter(x=>x!==cur);save();render()};
+for(const c of palette){const b=el('button','sw');b.type='button';b.style.background=c;b.setAttribute('aria-label','لون '+c);b.onclick=()=>$('color').value=c;$('sws').append(b)}
 $('add').onclick=()=>open(null);
 $('view').onclick=()=>{month=!month;render()};
 $('set').onclick=()=>{$('mine').value=S.quotes;$('sd').showModal()};
 $('close').onclick=()=>$('sd').close();
 for(const[n,c]of Object.entries(themes)){const b=el('button','',n);b.onclick=()=>{S.colors=[...c];save();render()};$('themes').append(b)}
-document.querySelectorAll('[data-k]').forEach(i=>i.oninput=()=>{S.colors=[...S.colors];S.colors[['bg','card','text','btn'].indexOf(i.dataset.k)]=i.value;save();render()});
+document.querySelectorAll('[data-k]').forEach(i=>i.oninput=()=>{S.colors=[...S.colors];S.colors[['bg','card','text','btn','blue'].indexOf(i.dataset.k)]=i.value;save();render()});
 $('mine').oninput=()=>{S.quotes=$('mine').value;save();render()};
 $('exp').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='habits-backup.json';a.click()};
 $('imp').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.habits))throw 0;S=d;save();render();$('sd').close()}catch(x){alert('الملف ده مش نسخة احتياطية صالحة')}};
