@@ -1,0 +1,79 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>عاداتي</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--text:#1d2440;--btn:#3b5bdb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 24px)}
+header,.row,.head{display:flex;align-items:center;gap:8px}header{justify-content:space-between}h1{font-size:1.3rem;margin:0}
+#quote{font-size:1.8rem;font-weight:800;text-align:center;margin:36px 0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit;border:1px solid #8885;border-radius:10px;background:var(--card);padding:8px 12px}
+.primary{background:var(--btn);color:#fff;border:0}
+.habit{background:var(--card);border-radius:16px;padding:12px;margin-bottom:12px;border-inline-start:6px solid var(--c)}
+.head b{flex:1}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.day{padding:4px 0;font-size:.75rem;text-align:center}.day.on{background:var(--c);color:#fff;border-color:var(--c)}
+dialog{background:var(--bg);color:var(--text);border:0;border-radius:18px;width:min(92vw,420px)}
+dialog input:not([type=color]),textarea{width:100%;margin-bottom:8px}.row{flex-wrap:wrap;margin:8px 0}
+textarea{font:inherit;border-radius:10px;padding:8px;background:var(--card);color:var(--text)}
+</style></head><body><main>
+<header><h1>عاداتي</h1><div><button id="view">عرض الشهر</button> <button id="set" aria-label="الإعدادات">⚙️</button></div></header>
+<p id="quote"></p><div id="list"></div>
+<button class="primary" id="add" style="width:100%">أضيفي عادة</button></main>
+
+<dialog id="hd"><form method="dialog">
+<input id="name" placeholder="اسم العادة"><input id="emoji" placeholder="إيموجي" maxlength="4">
+<div class="row">اللون <input type="color" id="color"></div>
+<div class="row"><button class="primary" value="save">احفظي</button><button value="no">إلغاء</button><button value="del" id="del">امسحي</button></div></form></dialog>
+
+<dialog id="sd"><h3>السمة</h3><div class="row" id="themes"></div>
+<div class="row">الخلفية <input type="color" data-k="bg"> البطاقات <input type="color" data-k="card"></div>
+<div class="row">الأزرار <input type="color" data-k="btn"> النص <input type="color" data-k="text"></div>
+<h3>جملك الخاصة</h3><textarea id="mine" rows="3" placeholder="جملة في كل سطر"></textarea>
+<div class="row"><button id="exp">تصدير نسخة</button><label>استيراد <input type="file" id="imp" accept=".json"></label></div>
+<button class="primary" id="close">تم</button></dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const themes={'فاتح':['#f3f6fb','#ffffff','#1d2440','#3b5bdb'],'غامق':['#151a2d','#222941','#eef0fa','#6c83f0'],'وردي':['#fff0f5','#ffffff','#4a1830','#c2366b'],'أخضر هادي':['#eef5ef','#ffffff','#1e3a2b','#357a52'],'بنفسجي':['#f3effc','#ffffff','#2d1b55','#6f42c1']};
+const base=['خطوة صغيرة النهارده أحسن من ولا حاجة','إنتي قدها','الاستمرار أهم من الكمال','كل يوم فرصة جديدة','فخورين بيكي إنك لسه بتحاولي','ابدأي بأسهل حاجة','اللي بتكرريه بيبقى جزء منك'];
+let S={habits:[],colors:themes['فاتح'],quotes:''},month=false,cur=null;
+try{Object.assign(S,JSON.parse(localStorage.getItem('habits'))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem('habits',JSON.stringify(S))}catch(e){}};
+const day=n=>{const d=new Date();d.setDate(d.getDate()-n);return d};
+const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+function streak(h){let i=h.done[key(day(0))]?0:1,n=0;while(h.done[key(day(i))]){n++;i++}return n}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function render(){
+ const k=['bg','card','text','btn'];k.forEach((x,i)=>document.documentElement.style.setProperty('--'+x,S.colors[i]));
+ document.querySelectorAll('[data-k]').forEach(i=>i.value=S.colors[k.indexOf(i.dataset.k)]);
+ const q=base.concat(S.quotes.split('\n').filter(x=>x.trim()));
+ $('quote').textContent=q[Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%q.length];
+ $('view').textContent=month?'عرض الأسبوع':'عرض الشهر';
+ $('list').replaceChildren(...S.habits.map(h=>{
+  const c=el('div','habit');c.style.setProperty('--c',h.color);
+  const head=el('div','head'),edit=el('button','','✏️');edit.onclick=()=>open(h);
+  head.append(el('b','',h.emoji+' '+h.name),el('span','','🔥 '+streak(h)),edit);
+  const g=el('div','days');
+  for(let i=(month?29:6);i>=0;i--){const d=day(i),id=key(d);
+   const b=el('button','day'+(h.done[id]?' on':''),month?d.getDate():d.toLocaleDateString('ar-EG',{weekday:'narrow'})+' '+d.getDate());
+   b.setAttribute('aria-pressed',!!h.done[id]);
+   b.onclick=()=>{h.done[id]?delete h.done[id]:h.done[id]=1;save();render()};g.append(b)}
+  c.append(head,g);return c}));
+ if(!S.habits.length)$('list').append(el('p','','لسه مفيش عادات. ضيفي أول واحدة.'));
+}
+function open(h){cur=h;$('name').value=h?h.name:'';$('emoji').value=h?h.emoji:'✨';$('color').value=h?h.color:S.colors[3];$('del').hidden=!h;$('hd').returnValue='';$('hd').showModal()}
+$('hd').onclose=()=>{const a=$('hd').returnValue,name=$('name').value.trim();
+ if(a==='save'&&name){const v={name,emoji:$('emoji').value,color:$('color').value};cur?Object.assign(cur,v):S.habits.push({...v,done:{}})}
+ if(a==='del')S.habits=S.habits.filter(x=>x!==cur);save();render()};
+$('add').onclick=()=>open(null);
+$('view').onclick=()=>{month=!month;render()};
+$('set').onclick=()=>{$('mine').value=S.quotes;$('sd').showModal()};
+$('close').onclick=()=>$('sd').close();
+for(const[n,c]of Object.entries(themes)){const b=el('button','',n);b.onclick=()=>{S.colors=[...c];save();render()};$('themes').append(b)}
+document.querySelectorAll('[data-k]').forEach(i=>i.oninput=()=>{S.colors=[...S.colors];S.colors[['bg','card','text','btn'].indexOf(i.dataset.k)]=i.value;save();render()});
+$('mine').oninput=()=>{S.quotes=$('mine').value;save();render()};
+$('exp').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='habits-backup.json';a.click()};
+$('imp').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.habits))throw 0;S=d;save();render();$('sd').close()}catch(x){alert('الملف ده مش نسخة احتياطية صالحة')}};
+render();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
